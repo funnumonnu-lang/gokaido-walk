@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>このサイトについて｜山本渉の1,832km 珍道中ダッシュボード</title>
+<meta name="description" content="五街道踏破の記録サイト「山本渉の1,832km 珍道中ダッシュボード」について。データの出どころ、写真の扱い、お問い合わせ先。">
+<link rel="canonical" href="https://funnumonnu-lang.github.io/gokaido-walk/about.html">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Dela+Gothic+One&family=Zen+Maru+Gothic:wght@400;700;900&display=swap" rel="stylesheet">
+<style>
+:root{--paper:#f6efe1;--ink:#2b2420;--sub:#7a6d60;--line:#d9ccb4;--card:#fffaf0;--accent:#e0452b}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:"Zen Maru Gothic",system-ui,sans-serif;line-height:1.8;
+  background-image:radial-gradient(rgba(120,90,50,.07) 1px,transparent 1px);background-size:14px 14px}
+.wrap{max-width:760px;margin:0 auto;padding:32px 20px 80px}
+a.back{display:inline-block;font-weight:900;color:var(--ink);text-decoration:none;border-bottom:2px solid var(--accent);margin-bottom:22px}
+h1{font-family:"Dela Gothic One",sans-serif;font-weight:400;font-size:clamp(26px,5vw,38px);line-height:1.3;margin:0 0 6px}
+.lead{color:var(--sub);margin:0 0 28px}
+.card{background:var(--card);border:2px solid var(--ink);border-radius:16px;box-shadow:4px 4px 0 var(--ink);padding:20px 22px;margin-bottom:18px}
+h2{font-family:"Dela Gothic One",sans-serif;font-weight:400;font-size:20px;margin:0 0 8px}
+p{margin:0 0 8px} ul{margin:0;padding-left:1.2em}
+.mail{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:10px}
+.btn{font:inherit;font-weight:900;background:var(--accent);color:#fff;border:2px solid var(--ink);border-radius:999px;padding:7px 18px;box-shadow:3px 3px 0 var(--ink);cursor:pointer}
+.btn.sub{background:#fff;color:var(--ink)}
+.btn:active{transform:translate(2px,2px);box-shadow:1px 1px 0 var(--ink)}
+#addr{font-weight:900;font-size:18px;word-break:break-all}
+.small{font-size:13px;color:var(--sub)}
+.visits b{font-family:"Dela Gothic One";font-weight:400;font-size:22px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <a class="back" href="./">← ダッシュボードに戻る</a>
+  <h1>このサイトについて</h1>
+  <p class="lead">山本渉の1,832km 珍道中ダッシュボード</p>
+
+  <div class="card">
+    <h2>どんなサイト？</h2>
+    <p>2021年10月に日本橋を出発し、2026年11月に下諏訪で五街道（東海道・中山道・甲州街道・日光街道・奥州街道）を歩き終えるまでの、5年がかり・60日・1,832kmの記録です。</p>
+    <p>毎日の日記、歩数や気温のログ、道中の写真をもとに、ちょっと笑える形でまとめています。</p>
+  </div>
+
+  <div class="card">
+    <h2>データと写真について</h2>
+    <ul>
+      <li>歩行距離・歩数・上った階数は iPhone のヘルスケアの値、気温は中間地点の値です。</li>
+      <li>所要時間は休憩込みです。</li>
+      <li>写真は撮影時の位置情報をもとに地図に並べています。公開している写真ファイルからは位置情報を取り除いています。</li>
+      <li>一緒に歩いた方のご家族など、一部の写真は顔にモザイクをかけています。</li>
+    </ul>
+  </div>
+
+  <div class="card">
+    <h2>お問い合わせ</h2>
+    <p>ご感想や、街道歩きについてのご質問などはメールでどうぞ。</p>
+    <div class="mail">
+      <button class="btn" id="show" type="button">メールアドレスを表示</button>
+      <span id="addr" hidden></span>
+      <button class="btn sub" id="copy" type="button" hidden>コピー</button>
+      <a class="btn sub" id="mailto" hidden>メールを書く</a>
+    </div>
+    <p class="small" id="copied" hidden>コピーしました。</p>
+    <p class="small">迷惑メール対策のため、ボタンを押したときだけアドレスを表示しています。</p>
+  </div>
+
+  <div class="card visits" id="visits" hidden>
+    👣 これまでの訪問 <b id="visitN">–</b> 回
+  </div>
+
+  <a class="back" href="./">← ダッシュボードに戻る</a>
+</div>
+<script>
+(function(){
+  const p=['ywataru1968','gmail.com'];
+  const show=document.getElementById('show'),addr=document.getElementById('addr'),copy=document.getElementById('copy'),mt=document.getElementById('mailto');
+  show.onclick=()=>{const a=p[0]+'@'+p[1];addr.textContent=a;addr.hidden=false;copy.hidden=false;mt.hidden=false;mt.href='mail'+'to:'+a;show.hidden=true};
+  copy.onclick=()=>{navigator.clipboard.writeText(addr.textContent).then(()=>{document.getElementById('copied').hidden=false}).catch(()=>{})};
+})();
+const GC_CODE='gokaido-walk';
+(function(){
+  if(!/github\.io$/.test(location.hostname))return;
+  const sc=document.createElement('script');sc.async=true;sc.src='https://gc.zgo.at/count.js';sc.dataset.goatcounter=`https://${GC_CODE}.goatcounter.com/count`;document.head.appendChild(sc);
+  fetch(`https://${GC_CODE}.goatcounter.com/counter/TOTAL.json`).then(r=>r.ok?r.json():null).then(j=>{
+    if(!j||!j.count)return;document.getElementById('visitN').textContent=j.count;document.getElementById('visits').hidden=false}).catch(()=>{});
+})();
+</script>
+</body>
+</html>
